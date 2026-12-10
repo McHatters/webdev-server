@@ -1,10 +1,9 @@
 import UsersDao from "./dao";
 import EnrollmentsDao from "../Enrollments/dao";
-import db from "../Database" // TODO: See if you have to remove this later
 
 export default function UserRoutes(app) {
     const dao = UsersDao();
-    const enrollmentsDao = EnrollmentsDao(db);
+    const enrollmentsDao = EnrollmentsDao();
 
     const isFaculty = (req) => {
         const currentUser = req.session["currentUser"];
@@ -44,10 +43,6 @@ export default function UserRoutes(app) {
             };
         }
         res.json(currentUser);
-    };
-
-    const findUsersForCourse = async (req, res) => {
-        res.json(await dao.findUsersForCourse(req.params.courseId));
     };
 
     const createUserForCourse = async (req, res) => {
@@ -125,6 +120,5 @@ export default function UserRoutes(app) {
     app.post("/api/users/signout", signout);
     app.get("/api/users/profile", profile);
     app.delete("/api/users/:userId", deleteUser);
-    app.get("/api/courses/:courseId/users", findUsersForCourse);
     app.post("/api/courses/:courseId/users", createUserForCourse);
 }

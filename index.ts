@@ -10,7 +10,7 @@ import UserRoutes from "./Kambaz/Users/routes";
 import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
-import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
+// import EnrollmentRoutes from "./Kambaz/Enrollments/routes"; Not used right now
 
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING ||
@@ -42,8 +42,8 @@ app.use(express.json());
 Lab5(app);
 Hello(app);
 UserRoutes(app);
-CourseRoutes(app, db);
-ModuleRoutes(app, db);
-AssignmentRoutes(app, db);
-EnrollmentRoutes(app, db);
+CourseRoutes(app);
+ModuleRoutes(app);
+AssignmentRoutes(app, db); 
+// EnrollmentRoutes(app, db); Not used right now
 app.listen(process.env.PORT || 4000);
