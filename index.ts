@@ -10,6 +10,7 @@ import UserRoutes from "./Kambaz/Users/routes";
 import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
+import QuizRoutes from "./Kambaz/Quizzes/routes";
 // import EnrollmentRoutes from "./Kambaz/Enrollments/routes"; Not used right now
 
 const CONNECTION_STRING =
@@ -46,5 +47,6 @@ UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);
 AssignmentRoutes(app);
+QuizRoutes(app);
 // EnrollmentRoutes(app, db); Not used right now
 app.listen(process.env.PORT || 4000);

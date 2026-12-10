@@ -114,11 +114,11 @@ export default function UserRoutes(app) {
     app.get("/api/users", findAllUsers);
     app.post("/api/users", createUser);
     app.post("/api/users/signup", signup);
+    app.get("/api/users/profile", profile);
     app.get("/api/users/:userId", findUserById);
     app.put("/api/users/:userId", updateUser);
     app.post("/api/users/signin", signin);
     app.post("/api/users/signout", signout);
-    app.get("/api/users/profile", profile);
     app.delete("/api/users/:userId", deleteUser);
     app.post("/api/courses/:courseId/users", createUserForCourse);
 }
