@@ -5,7 +5,6 @@ import express from "express";
 import Hello from "./Hello";
 import Lab5 from "./Lab5/index";
 import cors from "cors";
-import db from "./Kambaz/Database";
 import UserRoutes from "./Kambaz/Users/routes";
 import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
@@ -44,6 +43,6 @@ Hello(app);
 UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);
-AssignmentRoutes(app, db); 
+AssignmentRoutes(app);
 // EnrollmentRoutes(app, db); Not used right now
 app.listen(process.env.PORT || 4000);
