@@ -2,7 +2,6 @@ import QuizzesDao from "./dao";
 
 const normalize = (text) => String(text ?? "").trim().toLowerCase();
 
-// Scores answers ({ [questionId]: answer }) against a quiz's questions.
 function gradeQuiz(quiz, answers = {}) {
   const results = {};
   let score = 0;
@@ -71,7 +70,6 @@ export default function QuizRoutes(app) {
     res.send(status);
   };
 
-  // Faculty preview: grade without saving anything.
   const gradePreview = async (req, res) => {
     const quiz = await dao.findQuizById(req.params.quizId);
     if (!quiz) {
